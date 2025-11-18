@@ -26,10 +26,10 @@ export default function NavBar() {
           </span>
         </Link>
 
-        {/* Desktop menu */}
+        {/* DESKTOP MENU */}
         <ul className="hidden md:flex items-center gap-10">
           {links.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="group">
               <Link
                 href={link.href}
                 className="relative text-white text-lg font-medium hover:text-[#CBA135] transition"
@@ -43,16 +43,17 @@ export default function NavBar() {
           ))}
         </ul>
 
-        {/* Mobile button */}
+        {/* MOBILE BUTTON */}
         <button
-          className="md:hidden text-white text-3xl"
+          className="md:hidden flex items-center gap-2 text-white text-xl font-semibold"
           onClick={() => setOpen(true)}
         >
-          <FaBars />
+          <FaBars className="text-2xl" />
+          <span>Menú</span>
         </button>
       </div>
 
-      {/* Mobile overlay */}
+      {/* MOBILE OVERLAY */}
       <div
         className={`fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -66,7 +67,6 @@ export default function NavBar() {
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* Header */}
         <div className="flex justify-between items-center px-6 py-4 border-b border-[#CBA135]">
           <span className="text-white text-xl font-semibold">Menú</span>
           <button onClick={() => setOpen(false)}>
@@ -74,7 +74,7 @@ export default function NavBar() {
           </button>
         </div>
 
-        {/* Links */}
+        {/* MOBILE LINKS */}
         <ul className="flex flex-col px-6 py-6 gap-8">
           {links.map((link) => (
             <li key={link.href}>
